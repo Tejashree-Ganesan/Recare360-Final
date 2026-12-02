@@ -152,7 +152,7 @@ def main():
         lines.append(f"| {n} | {r['validation_pr_auc']:.3f} | {t['pr_auc']:.3f} | {t['roc_auc']:.3f} | {t['recall']:.3f} | {t['precision']:.3f} | {t['f1']:.3f} |")
     lines += ["", "## Selected model (calibrated) - held-out test set", "```json", json.dumps(test, indent=2), "```", "",
               "## Limitations", *[f"- {l}" for l in report["limitations"]]]
-    (Path(__file__).resolve().parents[3] / "docs" / "MODEL_EVALUATION.md").write_text("\n".join(lines))
+    (out / "MODEL_EVALUATION.md").write_text("\n".join(lines))
     print("chosen", chosen, version, {k: round(v, 3) for k, v in test.items() if isinstance(v, float)})
     print(f"done in {time.time()-t0:.0f}s")
 
